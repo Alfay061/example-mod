@@ -1,17 +1,23 @@
-{
-	"geode": "6.1.0",
-	"gd": {
-		"win": "2.2091",
-		"android": "2.2091",
-		"mac": "2.2091",
-		"ios": "2.2091"
-	},
-	"id": "alfay061.moj_pierwszy_mod",
-	"name": "Moj Pierwszy Mod",
-	"version": "v1.0.0",
-	"developer": "Alfay061",
-	"description": "Moj pierwszy mod do Geometry Dash",
-	"dependencies": {
-		"geode.node-ids": ">=v1.23.3"
-	}
-}
+name: Build Geode Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    name: Android64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: Android64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mod-Android64
+          path: ${{ steps.build.outputs.build-output }}
